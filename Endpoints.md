@@ -46,6 +46,53 @@
     "createdAt": "2019-01-06T19:55:25.170Z"
 }`
 
+### Get article by id
+
+**URL:** _api/article/[id]_
+
+**METHOD:** _GET_
+
+**RESULT:** Code 200 and object with information about latest article if article with this id exists:
+`{
+    "id": 8,
+    "title": "And",
+    "content": "His Name",
+    "description": "Is John Cenaaaaa",
+    "createdAt": "2018-12-11T21:19:03.907Z",
+    "updatedAt": "2018-12-11T21:19:03.907Z",
+    "authorId": 3
+}` 
+**TODO: handle case when it doesn't exist. Right now code 200 is returned**
+
+### Edit article by id
+
+**URL:** _api/article/[id]_ (author need to be logged in and can edit only own articles)
+
+**METHOD:** _PUT_
+
+**SEND JSON:** some or all fields used in post json
+
+**RESULT:** If not logged in, then standard information about not being logged in is returned. If trying to modify someone else or not existing article then code 200 is returned(**TODO: fix it!**). Code 200 and object with information about edited article if all ends up correctly - example:
+`{
+    "id": 8,
+    "title": "UPDATED2",
+    "content": "His Name",
+    "description": "Is John Cenaaaaa",
+    "createdAt": "2018-12-11T21:19:03.907Z",
+    "updatedAt": "2019-01-06T20:30:21.031Z",
+    "authorId": 3
+}` 
+
+### DELETE article
+
+**URL:** _api/article/[id]_ (author need to be logged in and can delete only own articles)
+
+**METHOD:** _DELETE_
+
+**RESULT:** If not logged in, then standard information about not being logged in is returned. If trying to delete not existing  or someone else article code 404 is returned and JSON `{
+    "message": "not found"
+}` (**TODO: change behaviour for second case**). If article was deleted correctly then code 204 is being returned.
+
 ### Get newest article
 
 **URL:** _api/article/newest_
