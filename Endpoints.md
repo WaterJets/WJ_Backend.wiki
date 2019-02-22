@@ -203,7 +203,4 @@
 
 ### Trying to perform action on endpoint which requires being loged without beging loged in:
 
-**RESULT:** Code 401 and message
-`{
-    "msg": "You are not logged in"
-}`
+**RESULT:** Code 401
